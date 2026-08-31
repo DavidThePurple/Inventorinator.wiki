@@ -5,10 +5,9 @@
 
 ## Guides
 
-- [[Supabase Sync Setup]] — connect hosted or self-hosted Supabase, install the
-  required schema, and pair additional devices.
+- [[Supabase Sync Setup]] — connect hosted or self-hosted Supabase, install the required schema, and pair additional devices.
+- [[Kit and BOM Package Import]] — Inventorinator **v1.1.0 and newer** can validate, preview, and import standard `.inventorinator-kit.json` packages on Linux and Windows desktop. AI assistance is optional.
 - [Download Inventorinator](https://github.com/DavidThePurple/Inventorinator/releases)
 - [Report a bug or request a feature](https://github.com/DavidThePurple/Inventorinator/issues)
 
-Inventorinator always keeps a local SQLite database. Cloud synchronization is
-optional.
+Inventorinator always keeps a local SQLite database. Remote synchronization is optional.
