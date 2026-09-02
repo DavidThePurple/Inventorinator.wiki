@@ -19,7 +19,7 @@ Linux, macOS, or Windows through WSL/Git Bash:
 
 ```sh
 curl -fsSL \
-  https://raw.githubusercontent.com/DavidThePurple/Inventorinator/main/supabase/install-or-update.sh \
+  https://raw.githubusercontent.com/DavidThePurple/Inventorinator/v0.1.0-alpha/supabase/install-or-update.sh \
   -o install-inventorinator-supabase.sh
 chmod +x install-inventorinator-supabase.sh
 ./install-inventorinator-supabase.sh
@@ -47,6 +47,10 @@ Inventorinator schema v12 is ready.
 
 Run the same installer again after updating Inventorinator. Already-applied
 migrations are skipped.
+
+For later versions, replace `v0.1.0-alpha` in the URL with the tag shown on the
+release you downloaded. This keeps the installer and migrations matched to the
+app. Follow [[How to Upgrade]] before replacing an existing installation.
 
 The installer requires either PostgreSQL `psql` or Docker. If `psql` is absent
 for a hosted project, it automatically uses the official PostgreSQL Docker
