@@ -42,7 +42,7 @@ The script detects the installed schema, applies only missing migrations, and
 verifies the final version. Success ends with:
 
 ```text
-Inventorinator schema v7 is ready.
+Inventorinator schema v12 is ready.
 ```
 
 Run the same installer again after updating Inventorinator. Already-applied
@@ -91,3 +91,5 @@ password, or JWT secret into Inventorinator.
 References: [Supabase anonymous sign-ins](https://supabase.com/docs/guides/auth/auth-anonymous),
 [API keys](https://supabase.com/docs/guides/getting-started/api-keys), and
 [self-hosting with Docker](https://supabase.com/docs/guides/self-hosting/docker).
+
+Planned Remote Sync reliability work is tracked on the [[Roadmap]].

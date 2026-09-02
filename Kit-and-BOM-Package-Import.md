@@ -74,3 +74,5 @@ Always verify cited sources and inspect the import preview. AI-generated BOMs ca
 - Inventorinator does not execute instructions contained in a package.
 - Import does not contact an AI provider.
 - Remote Sync runs only when already configured by the user.
+
+Related filament, attachment, and storage improvements are tracked on the [[Roadmap]].
