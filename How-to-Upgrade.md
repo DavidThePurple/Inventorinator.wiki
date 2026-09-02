@@ -22,30 +22,57 @@ upgrade or platform installer behaves unexpectedly.
 
 ## Update Remote Sync
 
-Use the installer from the same release tag as the app. For
-**v0.1.0-alpha**, run:
+Use the section matching the app release you are installing. Never replace an
+older release's migrations with files from `main`, and never downgrade an
+existing database in place.
+
+### v0.1.0-alpha
+
+For **v0.1.0-alpha**, use the corrected schema bundle attached to the release:
 
 ```sh
-curl -fsSL \
-  https://raw.githubusercontent.com/DavidThePurple/Inventorinator/v0.1.0-alpha/supabase/install-or-update.sh \
-  -o install-inventorinator-supabase.sh
-chmod +x install-inventorinator-supabase.sh
-./install-inventorinator-supabase.sh
+curl -fLO \
+  https://github.com/DavidThePurple/Inventorinator/releases/download/v0.1.0-alpha/Inventorinator-v0.1.0-alpha-Supabase-schema15.tar.gz
+tar -xzf Inventorinator-v0.1.0-alpha-Supabase-schema15.tar.gz
+cd Inventorinator-v0.1.0-alpha-Supabase-schema15
+./install-or-update.sh
 ```
 
-For a later version, replace `v0.1.0-alpha` with that release's tag. The
-installer applies only missing migrations and keeps existing records. Do not
-run migrations from `main` against an installed release.
+The installer applies only missing migrations and keeps existing records. Do
+not run migrations from `main` against an installed release. For later
+versions, use the schema bundle attached to that release.
 
 For v0.1.0-alpha, success must end with:
 
 ```text
-Inventorinator schema v12 is ready.
+Inventorinator schema v15 is ready.
 ```
 
 Self-hosted connector users can instead replace the connector and migrations
-with the files from the same release, rebuild the connector, and verify the
-same schema message. See [[Supabase Sync Setup]] for details.
+with the files from this bundle, rebuild the connector, and verify the same
+schema message. Schema 13 preserves legacy locations, schema 14 repairs
+authenticated entity reads, and schema 15 prevents obsolete whole-snapshot
+clients from overwriting newer per-record changes. See [[Supabase Sync Setup]]
+for details.
+
+### v0.0.9-alpha (legacy)
+
+v0.0.9-alpha uses its original **schema 7** connector and whole-snapshot sync.
+Keep this path only for an installation intentionally remaining on v0.0.9:
+
+```sh
+curl -fLO \
+  https://github.com/DavidThePurple/Inventorinator/archive/refs/tags/v0.0.9-alpha.tar.gz
+tar -xzf v0.0.9-alpha.tar.gz
+cd Inventorinator-0.0.9-alpha/supabase
+sh apply-migrations.sh
+```
+
+For a self-hosted connector, deploy the `connector`, `migrations`, and Compose
+files from that same extracted directory. Do not use the v0.1 schema bundle
+with a v0.0.9 client: schema 15 intentionally rejects its obsolete snapshot
+writes. If a server has already been upgraded, restore a matching backup to a
+separate server rather than attempting to downgrade it.
 
 ## Linux
 

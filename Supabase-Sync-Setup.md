@@ -15,14 +15,21 @@ required.
 
 ## 2. Run the installer
 
-Linux, macOS, or Windows through WSL/Git Bash:
+Use the instructions for the same version as the app. Version-specific files
+remain available so older working installations are not silently redirected to
+incompatible migrations.
+
+### v0.1.0-alpha
+
+For v0.1.0-alpha on Linux, macOS, or Windows through WSL/Git Bash, download the
+corrected schema bundle attached to the release:
 
 ```sh
-curl -fsSL \
-  https://raw.githubusercontent.com/DavidThePurple/Inventorinator/v0.1.0-alpha/supabase/install-or-update.sh \
-  -o install-inventorinator-supabase.sh
-chmod +x install-inventorinator-supabase.sh
-./install-inventorinator-supabase.sh
+curl -fLO \
+  https://github.com/DavidThePurple/Inventorinator/releases/download/v0.1.0-alpha/Inventorinator-v0.1.0-alpha-Supabase-schema15.tar.gz
+tar -xzf Inventorinator-v0.1.0-alpha-Supabase-schema15.tar.gz
+cd Inventorinator-v0.1.0-alpha-Supabase-schema15
+./install-or-update.sh
 ```
 
 Choose:
@@ -35,22 +42,31 @@ Choose:
 
 ```sh
 SUPABASE_DB_CONTAINER=my-database-container \
-  ./install-inventorinator-supabase.sh --self-hosted
+  ./install-or-update.sh --self-hosted
 ```
 
 The script detects the installed schema, applies only missing migrations, and
 verifies the final version. Success ends with:
 
 ```text
-Inventorinator schema v12 is ready.
+Inventorinator schema v15 is ready.
 ```
 
 Run the same installer again after updating Inventorinator. Already-applied
 migrations are skipped.
 
-For later versions, replace `v0.1.0-alpha` in the URL with the tag shown on the
-release you downloaded. This keeps the installer and migrations matched to the
-app. Follow [[How to Upgrade]] before replacing an existing installation.
+For later versions, use the schema bundle attached to that release. This keeps
+the installer, connector, and migrations matched to the app. Follow [[How to
+Upgrade]] before replacing an existing installation.
+
+### v0.0.9-alpha (legacy)
+
+v0.0.9-alpha requires its tagged schema 7 files and self-hosted connector. Use
+the `supabase` directory from the
+[`v0.0.9-alpha` source](https://github.com/DavidThePurple/Inventorinator/tree/v0.0.9-alpha/supabase)
+and run `sh apply-migrations.sh`. Keep its connector and migrations together.
+Do not point a v0.0.9 client at schema 15, which blocks obsolete whole-snapshot
+writes, and do not downgrade an upgraded database in place.
 
 The installer requires either PostgreSQL `psql` or Docker. If `psql` is absent
 for a hosted project, it automatically uses the official PostgreSQL Docker
