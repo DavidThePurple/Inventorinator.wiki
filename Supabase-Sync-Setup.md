@@ -107,6 +107,8 @@ password, or JWT secret into Inventorinator.
 - **Unauthorized:** use the publishable/legacy `anon` key.
 - **Wrong shared inventory:** disconnect and join again using a fresh pairing
   code from the owner.
+- **Locked out of owner access / recovery key rejected:** see [[Owner
+  Recovery]].
 
 References: [Supabase anonymous sign-ins](https://supabase.com/docs/guides/auth/auth-anonymous),
 [API keys](https://supabase.com/docs/guides/getting-started/api-keys), and
