@@ -57,6 +57,24 @@ If you're locked out on one device and have a working device elsewhere:
 A rejected recovery attempt doesn't cost you anything — the server checks the
 key before it writes anything, so failed attempts are safe to retry.
 
+## Fallback: rotate the key with SQL instead of the app
+
+If the app's **Ownership & recovery** screen is unreachable, or you don't
+trust the timing enough to risk another race, rotate the key directly at the
+database instead of through the app. This guarantees the key you get is the
+true current one at that exact instant, with nothing else able to race you
+between generating it and reading it:
+
+```sh
+docker exec -i supabase-db psql -U postgres -d postgres -c \
+  "select public.rotate_inventorinator_recovery_key('<WORKSPACE_ID>');"
+```
+
+This prints a fresh key straight from Postgres. Copy it immediately and paste
+it into **Recover ownership** on the locked-out device, together with the
+workspace ID, right away — don't let the working device sit idle in between,
+and don't touch **Ownership & recovery** in the app again until you're done.
+
 ## If it keeps failing (self-hosted, direct database recovery)
 
 If you have `psql` or Docker access to your self-hosted Supabase instance,
