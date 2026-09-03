@@ -70,10 +70,16 @@ docker exec -i supabase-db psql -U postgres -d postgres -c \
   "select public.rotate_inventorinator_recovery_key('<WORKSPACE_ID>');"
 ```
 
-This prints a fresh key straight from Postgres. Copy it immediately and paste
-it into **Recover ownership** on the locked-out device, together with the
-workspace ID, right away — don't let the working device sit idle in between,
-and don't touch **Ownership & recovery** in the app again until you're done.
+This prints a fresh key straight from Postgres. The app's **Recover
+ownership** screen expects JSON, not the bare key — wrap it before pasting:
+
+```json
+{"workspace_id": "<WORKSPACE_ID>", "recovery_key": "<KEY_FROM_ABOVE>"}
+```
+
+Paste that into **Recover ownership** on the locked-out device right away —
+don't let the working device sit idle in between, and don't touch
+**Ownership & recovery** in the app again until you're done.
 
 ## If it keeps failing (self-hosted, direct database recovery)
 
