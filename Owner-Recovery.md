@@ -17,6 +17,23 @@ Save the **whole package** — not just the bare key text. The package also
 carries the workspace ID, which recovery needs; the bare key alone can't be
 used to reclaim access.
 
+### Recovery JSON package
+
+The package is a small JSON object. Keep the `workspace_id` exactly as issued
+and put the current key in `recovery_key`:
+
+```json
+{
+  "workspace_id": "<WORKSPACE_ID>",
+  "recovery_key": "<CURRENT_RECOVERY_KEY>"
+}
+```
+
+When a key is rotated outside the app, replace **only** the value of
+`recovery_key` in your saved JSON file. Do not change the workspace ID, rename
+either property, paste the shell command, or paste a JSON code fence. The app's
+**Recover ownership** field expects the raw JSON object.
+
 ## Known issue (fixed in v0.1.1-alpha)
 
 Versions before v0.1.1-alpha could trigger that ownership-transfer flow
@@ -65,21 +82,40 @@ database instead of through the app. This guarantees the key you get is the
 true current one at that exact instant, with nothing else able to race you
 between generating it and reading it:
 
+First identify the current owner user ID:
+
 ```sh
-docker exec -i supabase-db psql -U postgres -d postgres -c \
-  "select public.rotate_inventorinator_recovery_key('<WORKSPACE_ID>');"
+docker exec -i supabase-db psql -U postgres -d postgres -Atc \
+  "select user_id from public.inventorinator_workspace_members
+   where workspace_id = '<WORKSPACE_ID>' and role = 'owner';"
 ```
 
-This prints a fresh key straight from Postgres. The app's **Recover
-ownership** screen expects JSON, not the bare key — wrap it before pasting:
+Then rotate the key while presenting that owner identity to the database
+function. This prints only the fresh key:
+
+```sh
+docker exec -i supabase-db psql -U postgres -d postgres -Atc \
+  "begin;
+   set local request.jwt.claim.sub = '<OWNER_USER_ID>';
+   select public.rotate_inventorinator_recovery_key('<WORKSPACE_ID>');
+   commit;"
+```
+
+Copy the returned key and replace only `recovery_key` in your saved JSON
+package. For example:
 
 ```json
-{"workspace_id": "<WORKSPACE_ID>", "recovery_key": "<KEY_FROM_ABOVE>"}
+{
+  "workspace_id": "<WORKSPACE_ID>",
+  "recovery_key": "<KEY_RETURNED_BY_DOCKER>"
+}
 ```
 
-Paste that into **Recover ownership** on the locked-out device right away —
-don't let the working device sit idle in between, and don't touch
-**Ownership & recovery** in the app again until you're done.
+Paste the raw JSON object into **Recover ownership** on the locked-out device
+right away. A successful recovery rotates the key again and returns a **new
+JSON package** in the app — save that new package and discard the older one.
+Don't let another working device sync between rotation and recovery, and do
+not paste the old key again after recovery succeeds.
 
 ## If it keeps failing (self-hosted, direct database recovery)
 
