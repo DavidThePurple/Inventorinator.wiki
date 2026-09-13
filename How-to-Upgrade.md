@@ -55,6 +55,27 @@ authenticated entity reads, and schema 15 prevents obsolete whole-snapshot
 clients from overwriting newer per-record changes. See [[Supabase Sync Setup]]
 for details.
 
+### v0.1.1-alpha.2
+
+For **v0.1.1-alpha.2**, install the matching Supabase schema bundle before
+opening the updated app on any paired device. Replace the extracted server
+bundle as a complete unit, including its `migrations/`, updater, and connector.
+Then run:
+
+```sh
+./apply-migrations.sh
+```
+
+Success must end with:
+
+```text
+Inventorinator schema v28 is ready.
+```
+
+See [[Server Update v28]] for the backup, update, and Scratch Pad sharing
+verification steps. Do not move individual SQL files or merge an update into an
+older extracted bundle.
+
 ### v0.0.9-alpha (legacy)
 
 v0.0.9-alpha uses its original **schema 7** connector and whole-snapshot sync.
