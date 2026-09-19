@@ -1,48 +1,57 @@
-# Inventorinator v0.2 Roadmap
+# Roadmap
 
-> Planned features and improvements. Scope may change during development and testing.
+Updated September 19, 2026. Current release: [v0.1.1 checklist](https://github.com/DavidThePurple/Inventorinator/blob/0.1.1-alpha2/docs/release-checklist.md).
 
-## Reliable local and remote changes
+## v0.1.1 — finish before release
 
-- Prevent delayed saves or Remote Sync responses from undoing newer local edits.
-- Save only the record and fields that actually changed.
-- Preserve pending local changes until their exact revision is confirmed.
-- Add multi-device tests for delayed and out-of-order updates.
-- Show lightweight pending/saved indicators where useful.
+- [x] **Import review:** inspect incoming items, resolve issues, and select what to accept before finalizing an import.
+- [x] **Undo import:** undo an import batch without removing unrelated inventory or silently overwriting later edits; keep restart and Remote Sync behavior safe.
 
-## Filament and spool management
+Details: [import review and undo](https://github.com/DavidThePurple/Inventorinator/blob/0.1.1-alpha2/docs/import-review-and-undo.md). Shared undo requires server schema 30.
 
-- Track individual spool weight, length, percentage remaining, tare, refills, and usage history.
-- Attribute filament usage to printers, builds, and projects.
-- Support multiple colors per filament, including gradients and coextrusions.
-- Detect color names, hex values, and other color codes during URL import.
-- Add searchable filament-purpose tags such as Support Only, Prototype, Engineering, Beauty Prints Only, and Use First.
-- Distinguish decorative carbon-fiber appearance from verified reinforced materials.
+## v0.1.2 — planned
 
-## Metrics and inventory controls
+- [ ] **Touchscreen controls:** make the bottom row easier to use on Linux/Windows.
+- [ ] **Project tools:** Kanban and Visual Relationship Architect (design to follow).
+- [ ] **Scratch Pad editor:** alignment, bold, italic, font selection, and a formatting toolbar.
+- [ ] **Catalog:** better contextual visuals, smarter ordering, and drag and drop.
+- [ ] **Stockroom:** improve workflows and add individual items directly to shopping lists.
+- [ ] **Checkout system:** check items out to a person or project, track quantities and expected returns, and record full or partial returns without changing total owned stock. Show who has each item and what remains available.
+- [ ] **Browser add-on:** selectively capture web content and import it on Linux/Windows.
+- [ ] **Import feed:** optional live feed of incoming items.
+- [ ] **App lock:** optional device biometrics or device PIN protection.
+- [ ] **Note privacy:** explore locked shared notes and sharing to selected devices; inter-device messaging is an alternative, not a settled design.
+- [ ] **Custom interface:** reorder controls and add custom buttons for workflow and accessibility needs.
+- [ ] **Notifications:** push notifications and/or ntfy integration.
+- [ ] **Nextcloud:** view 3D files inside Inventorinator, including a printed-parts queue.
+- [ ] **Restart camera:** release and reopen the selected camera using its saved device address when it stalls or fails at startup.
 
-- Add filterable metrics for quantity, value, consumption, age, moisture, low stock, and movement.
-- Add sorting by Added Date and ascending/descending sort controls.
-- Save sorting and **Hide quantity 0** preferences per device.
-- Show colors and storage locations in the New Items window.
+## Maybe
 
-## Personalization and notifications
+- **Build review / QC:** build photos with pen/shape annotations, circles/arrows, and supervisor approval. Optional, with role-based enforcement; design still open.
 
-- Add detailed controls for animations, effects, duration, and intensity.
-- Configure notification types individually.
-- Select sounds, volume, recurrence, or silent visual alerts.
-- Keep appearance and notification preferences device-specific.
+## Stretch goals
 
-## Attachments and storage
+- Optional text-to-speech (TTS), text scaling, and deeper appearance controls: corner radius, borders, accents, and custom themes.
 
-- Add optional Nextcloud/WebDAV integration for attachment and backup storage.
-- Attach STL files to Printed Parts using local or integrated storage.
-- Generate lightweight STL thumbnails.
-- Preview models with rotate and zoom controls.
+## Carried forward into v0.1.2
 
-## Compatibility and onboarding
+- [ ] **Background sync:** reduce periodic network polling; preserve drying timers, countdowns, and alerts. Verify newer edits survive delayed saves.
+- [ ] **Spools:** corrections, refills, transfers, individual-spool tracking, and printer/build attribution.
+- [ ] **Filament:** tag filters and property sources; complete multi-color support.
+- [ ] **Metrics:** historical values, consumption, moisture, movement, and fuller filters.
+- [ ] **Import/export:** JSON import for kits/shopping lists, images, and preserved location links.
+- [ ] **Models and printing:** STL attachments/previews, PDF locations/notes, saved printer/label settings, and CUPS/IPP.
+- [ ] **Status and help:** clearer login/local-only/sync status, contextual guides, effect intensity, and per-alert sounds.
+- [ ] **Suppliers:** check only untested suppliers and expand pagination where available. DigiKey works; most suppliers are already working. This is not a v0.1.1 blocker.
+- [ ] **Inventories:** multiple sync profiles and separate local inventories.
+- [ ] **Other integrations:** WebDAV/Garage, Spoolman, OctoPrint, Immich, Paperless-ngx, scanservjs, Stirling PDF, Grafana, OpenEPaperLink, OpenSCAD, FreeCAD, Dolibarr, eLabFTW, Documenso, Grocy, McMaster-Carr, Stream Deck, and expanded Desklets.
 
-- Add a simple, skippable first-run guide.
-- Improve Windows camera diagnostics, fallback formats, recovery, and device selection.
-- Investigate the blank front-camera preview on the ROG Flow Z13 Kojima Edition.
+Carried-forward work is a backlog, not a promise that every integration ships in v0.1.2.
+Camera switching and DigiKey import are confirmed working by the user.
 
+## Every release with a new migration
+
+Publish version-specific migration instructions to the Wiki with the build, link them from the release notes, and ship the matching complete server bundle. Preserve instructions for older releases.
+
+[Implementation reference](https://github.com/DavidThePurple/Inventorinator/blob/0.1.1-alpha2/docs/roadmap-details.md) · [Supplier coverage](https://github.com/DavidThePurple/Inventorinator/blob/0.1.1-alpha2/docs/supplier-integrations.md)

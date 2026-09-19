@@ -55,7 +55,13 @@ authenticated entity reads, and schema 15 prevents obsolete whole-snapshot
 clients from overwriting newer per-record changes. See [[Supabase Sync Setup]]
 for details.
 
-### v0.1.1-alpha.2
+### Upcoming v0.1.1-alpha.2 / schema 30
+
+The current development build requires schema 30 for shared import undo.
+It has not been released. Use [[Server Update v30]] with the complete matching
+CI server artifact when testing; published downloads remain unchanged.
+
+### Earlier v0.1.1-alpha.2 / schema 28 instructions
 
 For **v0.1.1-alpha.2**, install the matching Supabase schema bundle before
 opening the updated app on any paired device. Replace the extracted server
